@@ -12,7 +12,7 @@ function Dashboard({ user, onSwitchUser }) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ tenant_id: user.public_id }),
+      body: JSON.stringify({ text: user.public_id }),
     })
       .then((res) => {
         if (!res.ok) {

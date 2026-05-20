@@ -29,6 +29,6 @@ This is a multi-tenant SaaS demonstration application that embeds Metabase dashb
 ### 3. Usage
 - Once both servers are running, open your browser to `http://localhost:5173`.
 - You will see a mock login page. Selecting a user simulates a login action.
-- After logging in, the frontend sends the user's `tenant_id` to the backend.
+- After logging in, the frontend sends the user's `text` to the backend.
 - The backend generates a signed JWT and returns the constructed Metabase iframe URL.
 - The React frontend displays the Metabase dashboard locked to the active user's tenant.

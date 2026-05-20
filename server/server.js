@@ -42,10 +42,10 @@ app.get('/api/users', async (req, res) => {
 
 // POST /api/metabase-auth
 app.post('/api/metabase-auth', (req, res) => {
-  const { tenant_id } = req.body;
+  const { text } = req.body;
 
-  if (!tenant_id) {
-    return res.status(400).json({ error: 'tenant_id is required' });
+  if (!text) {
+    return res.status(400).json({ error: 'text is required' });
   }
 
   const METABASE_SITE_URL = process.env.METABASE_SITE_URL;
@@ -59,7 +59,7 @@ app.post('/api/metabase-auth', (req, res) => {
   const payload = {
     resource: { dashboard: parseInt(METABASE_DASHBOARD_ID, 10) },
     params: {
-      tenant_id: tenant_id
+      text: text
     },
     exp: Math.round(Date.now() / 1000) + (10 * 60) // 10 minute expiration
   };
